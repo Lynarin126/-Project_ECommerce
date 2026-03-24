@@ -1,0 +1,192 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Ogani Template">
+    <meta name="keywords" content="Ogani, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Ogani | Template</title>
+
+   <!-- Google Font -->
+     {% include 'Ogani/Head.html' %}
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+ <!-- Humberger Begin -->
+    {% include 'Ogani/Humberger.html' %}
+    <!-- Humberger End -->
+
+    <!-- Header Section Begin -->
+    {% include 'Ogani/HeaderSection.html' %}
+    <!-- Header Section End -->
+
+    <!-- Hero Section Begin -->
+    {% include 'Ogani/HeroSection.html' %}
+    <!-- Hero Section End -->
+
+    <!-- Blog Details Hero Begin -->
+    <section class="blog-details-hero set-bg" data-setbg="{% static 'img/blog/details/details-hero.jpg' %}">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="blog__details__hero__text">
+                        <h2>The Moment You Need To Remove Garlic From The Menu</h2>
+                        <ul>
+                            <li>By Michael Scofield</li>
+                            <li>January 14, 2019</li>
+                            <li>8 Comments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog Details Hero End -->
+
+    <!-- Blog Details Section Begin -->
+
+   <section class="blog-details spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-5 order-md-1 order-2">
+                <div class="blog__sidebar">
+                    <div class="blog__sidebar__search">
+                        <form action="#">
+                            <input type="text" placeholder="Search...">
+                            <button type="submit"><span class="icon_search"></span></button>
+                        </form>
+                    </div>
+                    <div class="blog__sidebar__item">
+                        <h4>Categories</h4>
+                        <ul>
+                            <li><a href="#">All</a></li>
+                             {% for ObjDTCategory in ObjDTCategory %}
+                            <li><a href="{% url 'shopGridByCategory' ObjDTCategory.id %}">{{ ObjDTCategory.CategoryName }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="blog__sidebar__item">
+                        <h4>Recent News</h4>
+                        <div class="blog__sidebar__recent">
+                            {% for recent in ObjDTBlog %}
+                            <a href="{% url 'blogDetailsOgani' recent.id %}" class="blog__sidebar__recent__item">
+                                <div class="blog__sidebar__recent__item__pic">
+                                    <img src="{{ recent.blogImage.url }}" alt="" style="width: 70px; height: 70px; object-fit: cover;">
+                                </div>
+                                <div class="blog__sidebar__recent__item__text">
+                                    <h6>{{ recent.blogTitle|truncatechars:35 }}</h6>
+                                    <span>{{ recent.blogDate|date:"M d, Y" }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-7 order-md-1 order-1">
+                <div class="blog__details__text">
+                    {% if ObjDTBlogDetail.blogImage %}
+                    <img src="{{ ObjDTBlogDetail.blogImage.url }}" alt="">
+                    {% endif %}
+
+                    <h3 class="mb-4">{{ ObjDTBlogDetail.blogTitle }}</h3>
+
+                    <div class="blog__details__main_content">
+                        {{ ObjDTBlogDetail.blogDescript|safe }}
+                    </div>
+                </div>
+
+                <div class="blog__details__content">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="blog__details__author">
+                                <div class="blog__details__author__pic">
+                                    <img src="{% static 'img/blog/details/details-author1.jpg' %}" alt="">
+                                </div>
+                                <div class="blog__details__author__text">
+                                    <h6>Admin</h6>
+                                    <span>{{ ObjDTBlogDetail.blogDate|date:"M d, Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="blog__details__widget">
+                                <ul>
+                                    <li><span>Categories:</span> Computer</li>
+                                    <li><span>Tags:</span> All, Trending, tenology</li>
+                                </ul>
+                                <div class="blog__details__social">
+                                    <a href="#"><i class="fa fa-facebook"></i></a>
+                                    <a href="#"><i class="fa fa-twitter"></i></a>
+                                    <a href="#"><i class="fa fa-google-plus"></i></a>
+                                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                                    <a href="#"><i class="fa fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Blog Details Section End -->
+
+    <!-- Related Blog Section Begin -->
+   <section class="related-blog spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title related-blog-title">
+                    <h2>Post You May Like</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            {% for blog in ObjDTBlog %}
+            <div class="col-lg-4 col-md-4 col-sm-6">
+                <div class="blog__item">
+                    <div class="blog__item__pic">
+                        <img src="{% if blog.blogImage %}{{ blog.blogImage.url }}{% else %}{% static 'img/blog/blog-1.jpg' %}{% endif %}" alt="{{ blog.blogTitle }}">
+                    </div>
+                    <div class="blog__item__text">
+                        <ul>
+                            <li><i class="fa fa-calendar-o"></i> {{ blog.blogDate|date:"M d, Y" }}</li>
+                            <li><i class="fa fa-comment-o"></i> 5</li>
+                        </ul>
+                        <h5><a href="{% url 'blogDetailsOgani' blog.id %}">{{ blog.blogTitle }}</a></h5>
+                        
+                        <p>{{ blog.blogDescript|striptags|truncatechars:80 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-12">
+                <p>No related posts available.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+    <!-- Related Blog Section End -->
+
+   <!-- Footer Section Begin -->
+    {% include 'Ogani/FooterSection.html' %}
+    <!-- Footer Section End -->
+
+    <!-- Js Plugins -->
+    {% include 'Ogani/JsPlugins.html' %}
+ 
+</body>
+
+</html>

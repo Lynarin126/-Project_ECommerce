@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Page Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {% include 'accounts/Head.html' %}
+  </head>
+
+  <body>
+    <div class="container">
+      {% include 'accounts/Banner.html' %}
+      {% include 'accounts/Menu.html' %}  
+      <!-- ===== Navbar ===== -->
+
+  {% include 'accounts/SlideShow.html' %} 
+      <!-- ===== Carousel ===== -->
+
+
+      <div class="row">
+       {% include 'accounts/Sidebarleft.html' %}
+        <div class="col-8">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam facere facilis veniam laborum aspernatur tenetur placeat sapiente itaque aperiam accusamus. Vero, similique? Sapiente, dignissimos. Accusamus reprehenderit iste qui facilis debitis.
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusamus exercitationem facere inventore cumque in, adipisci maxime, saepe quae obcaecati vitae totam beatae necessitatibus. Laudantium asperiores in, ab animi voluptatem quaerat?
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Et veritatis voluptas explicabo laborum illum quaerat libero corporis minima culpa laudantium quae ad beatae eveniet dolores, officiis maxime reprehenderit porro fugit.
+
+        </div>
+    {% include 'accounts/Sidebarright.html' %}
+      </div>
+
+     {% include 'accounts/footer.html' %}
+    </div>
+  </body>
+</html>

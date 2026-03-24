@@ -1,0 +1,108 @@
+{% load static %}
+<section class="latest-product spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="latest-product__text">
+                    <h4>Latest Products</h4>
+                    <div class="latest-product__slider owl-carousel">
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:":3" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="{{ product.productName }}">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:"3:6" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="{{ product.productName }}">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="latest-product__text">
+                    <h4>Top Rated Products</h4>
+                    <div class="latest-product__slider owl-carousel">
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:":3" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:"3:6" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="latest-product__text">
+                    <h4>Review Products</h4>
+                    <div class="latest-product__slider owl-carousel">
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:":3" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        <div class="latest-prdouct__slider__item">
+                            {% for product in ObjDTProduct|slice:"3:6" %}
+                            <a href="{% url 'shopDetailOgani' product.id %}" class="latest-product__item">
+                                <div class="latest-product__item__pic">
+                                    <img src="{% if product.productImage %}{{ product.productImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="">
+                                </div>
+                                <div class="latest-product__item__text">
+                                    <h6>{{ product.productName }}</h6>
+                                    <span>${{ product.price }}</span>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

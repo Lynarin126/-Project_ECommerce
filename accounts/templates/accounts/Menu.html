@@ -1,0 +1,79 @@
+      {% load static %}
+      <div class="row">
+        <div class="col-12">
+          <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="#">
+              
+              <img src="{% static ObjDTLogo.ImageURL %}" width="30" />
+            </a>
+
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-toggle="collapse"
+              data-target="#navbarSupportedContent"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav mr-auto">
+                <li class="nav-item active">
+                  <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'AboutUS' %}">About Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'ContactUS' %}"
+                    >Contact Us</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'Promotion' %}">Promotion</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="{% url 'Product' %}"
+                    data-toggle="dropdown"
+                  >
+                    Product
+                  </a>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'Product' %}"
+                      >New Arrival</a
+                    >
+                    <a class="dropdown-item" href="{% url 'Product' %}"
+                      >New Product</a
+                    >
+                    <a class="dropdown-item" href="{% url 'Product' %}"
+                      >Secondhand Product</a
+                    >
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="{% url 'Product' %}"
+                      >Accessories</a
+                    >
+                  </div>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'Login' %}">Login</a>
+                </li>
+              </ul>
+
+              <form class="form-inline">
+                <input
+                  class="form-control mr-2"
+                  type="search"
+                  placeholder="Search"
+                />
+                <button class="btn btn-outline-success" type="submit">
+                  Search
+                </button>
+              </form>
+            </div>
+          </nav>
+        </div>
+      </div>

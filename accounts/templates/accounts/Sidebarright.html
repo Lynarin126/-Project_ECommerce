@@ -1,0 +1,6 @@
+{% load static %}
+<div class="col-2">
+  {% for ObjDTSidebarRight in ObjDTSidebarRight %}
+   <img src="{% static ObjDTSidebarRight.ImageURL %}" class="img-fluid w-100" />
+  {% endfor %}
+</div>

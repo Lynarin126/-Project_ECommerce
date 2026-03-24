@@ -1,0 +1,21 @@
+{% load static %}
+
+
+<section class="categories">
+    <div class="container">
+        <div class="row">
+            <div class="categories__slider owl-carousel">
+                {% for category in ObjDTCategory %}
+                <div class="col-lg-3">
+                    <div class="categories__item set-bg" 
+                         data-setbg="{% if category.categoryImage %}{{ category.categoryImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}"
+                         style="background-image: url('{% if category.categoryImage %}{{ category.categoryImage.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}');">
+                        
+                        <h5><a href="{% url 'shopGridByCategory' category.id %}">{{ category.CategoryName }}</a></h5>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
